@@ -1,0 +1,25 @@
+# Red de seguridad para todos los proyectos (cada uno trae además el suyo).
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Entornos y dependencias
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Datos locales y de las demos
+.demo/
+*.sqlite3
+*.sqlite3-journal
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

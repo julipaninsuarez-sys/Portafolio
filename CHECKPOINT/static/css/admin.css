@@ -1,0 +1,36 @@
+/* Estilo del admin de CHECKPOINT: los colores de los carteles de la página sobre las variables del admin de Django (5.2). */
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --primary: #3A2618; --secondary: #24160D; --accent: #F4CE5E;
+  --primary-fg: #fff;
+  --header-bg: #3A2618; --header-color: #F3EADF;
+  --header-branding-color: #F4CE5E; --header-link-color: #fff;
+  --breadcrumbs-bg: #24160D; --breadcrumbs-fg: #F3EADF; --breadcrumbs-link-fg: #fff;
+  --link-fg: #8A2E1A; --link-hover-color: #5F1D0F; --link-selected-fg: #5F1D0F;
+  --button-bg: #3A2618; --button-fg: #fff; --button-hover-bg: #24160D;
+  --default-button-bg: #3A2618; --default-button-hover-bg: #24160D;
+  --close-button-bg: #48544C; --close-button-hover-bg: #1C241F;
+  --delete-button-bg: #A32A20; --delete-button-hover-bg: #7E1F17;
+  --object-tools-bg: #5A3B26; --object-tools-hover-bg: #3A2617; --object-tools-fg: #fff;
+  --body-bg: #F1F3EE; --body-fg: #1C241F; --body-quiet-color: #48544C; --body-loud-color: #1C241F;
+  --darkened-bg: #E6EAE4; --selected-bg: #F3EADF; --selected-row: #FFF0CF;
+  --hairline-color: #C9D0C6; --border-color: #C9D0C6;
+  --message-success-bg: #E0F1E7; --message-warning-bg: #FFF0CF; --message-error-bg: #FAE3E0;
+  --error-fg: #A32A20;
+  color-scheme: light;
+}
+.theme-toggle { display: none; }
+#branding h1, #site-name { margin: 0; }
+.cp-admin-marca { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.cp-admin-marca img { width: 30px; height: 30px; }
+.cp-admin-marca strong { letter-spacing: .08em; font-weight: 700; }
+.cp-admin-marca strong, .module caption a { color: #F4CE5E; }
+.cp-admin-marca small { font-weight: 400; font-size: .75rem; color: #F3EADF; letter-spacing: .08em; text-transform: uppercase; }
+.module h2, .module caption, .inline-group h2 { background: #3A2618; color: #F4CE5E; }
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 0; color: #fff; }
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=url], input[type=search], input[type=date], input[type=time], textarea, select {
+  background-color: #fff; color: #1C241F; border-color: #788A90;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #3A2618; outline-offset: 2px; }
+.delete-confirmation .button.cancel-link, .submit-row a.deletelink, .submit-row .deletelink { color: #fff; }

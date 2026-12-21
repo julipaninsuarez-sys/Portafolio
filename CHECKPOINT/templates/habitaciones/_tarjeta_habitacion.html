@@ -1,0 +1,24 @@
+{% comment %}Uso: {% include "habitaciones/_tarjeta_habitacion.html" with habitacion=habitacion %}
+Opcionales: noches, total, ahorro y lista (desde la búsqueda por fechas) y consulta (fechas para el detalle).
+Toda la tarjeta es un link (stretched-link de Bootstrap, sin JavaScript).{% endcomment %}
+<article class="cp-hab">
+  <div class="cp-hab__foto">
+    {% include "habitaciones/_foto_habitacion.html" with habitacion=habitacion lazy=True %}
+    <span class="cp-cartel"><span class="visually-hidden">Habitación </span>{{ habitacion.numero }}</span>
+  </div>
+  <div class="cp-hab__cuerpo">
+    <p class="cp-hab__tipo">{{ habitacion.camas }} cama{{ habitacion.camas|pluralize }}, hasta {{ habitacion.capacidad }} persona{{ habitacion.capacidad|pluralize }}</p>
+    <h3 class="cp-hab__titulo"><a class="stretched-link" href="{% url 'habitaciones:detalle_habitacion' habitacion.pk %}{% if consulta %}?{{ consulta }}{% endif %}">{{ habitacion.titulo }}</a></h3>
+    <p class="cp-hab__tiene">{% for c in habitacion.comodidades.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  </div>
+  <div class="cp-hab__pie">
+    <div class="cp-hab__precio">
+      {% if total %}
+      {% if ahorro %}<s class="cp-precio__antes">$&nbsp;{{ lista|floatformat:"0g" }}</s> {% endif %}<span class="cp-precio cp-precio--fuerte">$ {{ total|floatformat:"0g" }}</span> <span class="cp-precio__unidad">en total, {{ noches }} noche{{ noches|pluralize }}</span>{% if ahorro %} <span class="cp-ahorro">Ahorrás $&nbsp;{{ ahorro|floatformat:"0g" }}</span>{% endif %}
+      {% else %}
+      <span class="cp-precio cp-precio--fuerte">$ {{ habitacion.precio_noche|floatformat:"0g" }}</span> <span class="cp-precio__unidad">la habitación por noche</span>
+      {% endif %}
+    </div>
+    <span class="cp-hab__accion" aria-hidden="true">{% if consulta %}Ver fotos y detalles{% else %}Ver disponibilidad{% endif %}</span>
+  </div>
+</article>

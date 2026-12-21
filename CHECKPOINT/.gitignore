@@ -1,0 +1,30 @@
+# Entorno virtual y secretos
+.venv/
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+privado/
+staticfiles/
+.demo/
+
+# Material de la cátedra (no versionado; ver docs/00_catedra/INVENTARIO.md)
+catedra/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Configuración local de Claude Code
+.claude/settings.local.json

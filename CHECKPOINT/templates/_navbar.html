@@ -1,0 +1,24 @@
+{% load static %}{% comment %}Barra del visitante (D-64): no tiene cuenta, consulta por WhatsApp. El personal usa _menu_personal.html.{% endcomment %}
+<nav class="navbar navbar-expand-lg cp-navbar" aria-label="Navegación principal">
+  <div class="container">
+    <a class="cp-marca" href="{% url 'reservas:portada' %}">
+      <img src="{% static 'img/isotipo.svg' %}" alt="" width="30" height="30">
+      <span>CHECKPOINT</span>
+    </a>
+    <a class="btn cp-btn-whatsapp ms-auto me-2 me-lg-0 order-lg-last" href="https://wa.me/{{ contacto_whatsapp }}?text={% filter urlencode:'' %}{% include '_mensaje_consulta.txt' with habitacion=None llegada=None %}{% endfilter %}" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i> Consultar<span class="visually-hidden"> por WhatsApp (se abre en una pestaña nueva)</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+            aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir el menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu-principal">
+      <ul class="navbar-nav ms-auto me-lg-3 mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.view_name == 'habitaciones:catalogo' %} active" aria-current="page{% endif %}" href="{% url 'habitaciones:catalogo' %}">Habitaciones</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.view_name == 'reservas:disponibilidad' %} active" aria-current="page{% endif %}" href="{% url 'reservas:disponibilidad' %}">Disponibilidad</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'reservas:portada' %}#grupos">Eventos y grupos</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.view_name == 'oficina:actividades' %} active" aria-current="page{% endif %}" href="{% url 'oficina:actividades' %}">Actividades</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.view_name == 'reservas:opiniones' %} active" aria-current="page{% endif %}" href="{% url 'reservas:opiniones' %}">Opiniones</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'reservas:portada' %}#ubicacion">Dónde estamos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
