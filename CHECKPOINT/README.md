@@ -1,7 +1,7 @@
 # CHECKPOINT — Sistema de gestión de un hostel
 
 Trabajo Final Integrador de **Programación 2** · Comisión TUP13, Grupo 6 · Proyecto 11 de la guía de la cátedra: *Hostel*.
-Equipo: **Julián**, **Lucio** y **Kevin**.
+Equipo: **Julián**
 
 ![Portada de CHECKPOINT](docs/03_testing/evidencia/v2_fase4/1366_portada.jpg)
 
