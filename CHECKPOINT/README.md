@@ -245,13 +245,10 @@ CHECKPOINT_TUP13_G06/
 
 ## 12. Equipo
 
-| Integrante | Rol | Responsable de |
-|---|---|---|
-| **Julián** | Backend | Configuración, `huespedes`, `oficina`, login y admin |
-| **Lucio** | Frontend y experiencia de uso | Identidad visual, templates, `habitaciones` y catálogo |
-| **Kevin** | QA y testing | `reservas`, `servicios.py`, tests y `cargar_demo` |
+| **Julián** 
 
-El trabajo se hizo en una sola máquina y sin git (decisión D-04): el registro de quién hizo cada tarea es el reparto de tareas.
+
+El trabajo se hizo en una sola máquina y sin git (decisión D-04):
 
 ## 13. Créditos
 
