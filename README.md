@@ -7,7 +7,7 @@ Proyectos listos para mostrar. Cada uno está en su carpeta y se abre en un paso
 | Proyecto | Qué es | Tecnologías | Necesita | Cómo verlo |
 |---|---|---|---|---|
 | [CHECKPOINT](CHECKPOINT/) | Sistema de gestión de un hostel: pedidos y reservas, pagos, eventos, caja y números del negocio. Trabajo Final Integrador de Programación 2 | Python, Django, SQLite, Bootstrap | Python 3.13 o superior | Doble clic en `CHECKPOINT/DEMO.bat` |
-| [SANKE](SNAKE/) | Juego Snake para consola, con dificultades, obstáculos y ranking. Trabajo Integrador Final de Programación 1 | C, API de consola de Windows | Windows | Doble clic en `BIVORITA/DEMO.bat` |
+| [SNAKE](SNAKE/) | Juego Snake para consola, con dificultades, obstáculos y ranking. Trabajo Integrador Final de Programación 1 | C, API de consola de Windows | Windows | Doble clic en `BIVORITA/DEMO.bat` |
 
 ## Cómo abrir un proyecto
 
