@@ -1,0 +1,7 @@
+{% extends "base_personal.html" %}
+{% block titulo %}Opiniones{% endblock %}
+{% block contenido %}
+<h1>Opiniones</h1>
+<div class="hoja">{% for o in page_obj %}<div class="renglon"><div><strong>{{ o.puntaje }}/5 · {{ o.producto.name }}</strong><small>{{ o.autor }} · talle {{ o.item.variante.size.name }} · {{ o.get_calce_display }}</small>{{ o.texto }}</div><form method="post" action="{% url 'oficina:cambiar_opinion' o.pk %}">{% csrf_token %}<button class="btn btn-sm {% if o.publicada %}btn-outline-dark{% else %}btn-dark{% endif %}">{% if o.publicada %}Ocultar{% else %}Publicar{% endif %}</button></form></div>{% empty %}<p class="mb-0">Todavía no hay opiniones.</p>{% endfor %}</div>
+{% include "_paginas.html" %}
+{% endblock %}

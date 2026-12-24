@@ -1,0 +1,9 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}{{ empleado.nombre }}{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>{{ empleado.nombre }}</h1><div><a class="btn btn-dark" href="{% url 'oficina:editar_empleado' empleado.pk %}">Editar</a>
+  {% if puede_entrar %}<a class="btn btn-outline-dark" href="{% url 'oficina:dar_acceso' empleado.pk %}">{% if empleado.usuario %}Cambiar la clave{% else %}Dar acceso{% endif %}</a>{% endif %}
+  {% if not es_uno_mismo %}<a class="btn {% if empleado.activo %}btn-outline-danger{% else %}btn-dark{% endif %}" href="{% url 'oficina:estado_empleado' empleado.pk %}">{% if empleado.activo %}Dar de baja{% else %}Reactivar{% endif %}</a>{% endif %}</div></div>
+<div class="hoja hoja--angosta"><table class="table"><tr><th>Puesto</th><td>{{ empleado.get_puesto_display }}</td></tr><tr><th>DNI</th><td>{{ empleado.dni }}</td></tr><tr><th>Sueldo por mes</th><td>{{ empleado.sueldo|pesos }}</td></tr><tr><th>Trabaja desde</th><td>{{ empleado.ingreso|date:"j/n/Y" }}{% if empleado.egreso %} hasta el {{ empleado.egreso|date:"j/n/Y" }}{% endif %}</td></tr><tr><th>Usuario</th><td>{{ empleado.usuario.username|default:"Sin acceso" }}</td></tr></table></div>
+{% endblock %}

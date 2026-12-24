@@ -1,0 +1,13 @@
+{# Uso: {% include "_campo.html" with campo=form.nombre %} #}
+<div class="mb-3" id="campo-{{ campo.name }}">
+  {% if campo.widget_type == "checkbox" %}
+  <div class="form-check">{{ campo }} <label class="form-check-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label></div>
+  {% elif campo.widget_type == "checkboxselectmultiple" %}
+  <fieldset class="opciones"><legend class="form-label fs-6 fw-bold">{{ campo.label }}</legend>{{ campo }}</fieldset>
+  {% else %}
+  <label class="form-label fw-bold" for="{{ campo.id_for_label }}">{{ campo.label|capfirst }}{% if campo.field.required %} <span class="text-danger" aria-hidden="true">*</span>{% endif %}</label>
+  {{ campo }}
+  {% endif %}
+  {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+  {% for error in campo.errors %}<div class="text-danger small fw-bold mt-1">{{ error }}</div>{% endfor %}
+</div>

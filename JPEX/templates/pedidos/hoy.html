@@ -1,0 +1,35 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Hoy{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>Hoy, {{ hoy|date:"j \d\e F" }}</h1><div><a class="btn btn-outline-dark" href="{% url 'products:crear_prenda' %}">+ Agregar prenda</a><a class="btn btn-dark" href="{% url 'pedidos:mostrador' %}">Vender en el local</a></div></div>
+<div class="fichas">
+  <div class="ficha"><span>Sin responder</span><strong>{{ nuevos|length }}</strong></div>
+  <div class="ficha"><span>Por cobrar</span><strong>{{ por_cobrar|length }}</strong></div>
+  <div class="ficha"><span>Por entregar</span><strong>{{ por_entregar|length }}</strong></div>
+  <div class="ficha ficha--fuerte"><span>Cobrado hoy</span><strong>{{ cobrado_hoy|pesos }}</strong></div>
+</div>
+{% if arrepentimientos %}
+<section class="hoja border-danger"><h2>Arrepentimientos</h2>
+  {% for a in arrepentimientos %}<div class="renglon"><div><strong>{{ a.nombre }}</strong> · {{ a.codigo }}<small>Pedido {% if a.pedido %}<a href="{{ a.pedido.get_absolute_url }}">{{ a.pedido_codigo }}</a>{% else %}{{ a.pedido_codigo }} (no existe con ese código){% endif %} · {{ a.creado|date:"j/n H:i" }}{% if a.motivo %} · {{ a.motivo }}{% endif %}</small></div>
+    <div class="d-flex gap-2"><a class="btn btn-sm btn-success" href="https://wa.me/{{ a.telefono|wa }}" target="_blank" rel="noopener">WhatsApp</a><form method="post" action="{% url 'pedidos:resolver_arrepentimiento' a.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-dark">Ya lo resolví</button></form></div></div>{% endfor %}
+</section>
+{% endif %}
+<div class="row g-4">
+  <div class="col-xl-7">
+    <section class="hoja"><h2>Pedidos sin responder</h2>{% for p in nuevos %}{% include "pedidos/_renglon.html" with boton="Responder" %}{% empty %}<p class="mb-0">No hay pedidos esperando.</p>{% endfor %}</section>
+    <section class="hoja"><h2>Falta cobrar</h2>{% for p in por_cobrar %}{% include "pedidos/_renglon.html" with boton="Cobrar" %}{% empty %}<p class="mb-0">Está todo cobrado.</p>{% endfor %}</section>
+    <section class="hoja"><h2>Para entregar</h2>{% for p in por_entregar %}{% include "pedidos/_renglon.html" with boton="Entregar" %}{% empty %}<p class="mb-0">No hay nada para entregar.</p>{% endfor %}</section>
+  </div>
+  <div class="col-xl-5">
+    <section class="hoja"><h2>Volvió el stock: avisar</h2>
+      {% for a in avisos %}<div class="renglon"><div><strong>{{ a.nombre }}</strong><small>{{ a.variante.product.name }}, talle {{ a.variante.size.name }}</small></div>
+        <div class="d-flex gap-2"><a class="btn btn-sm btn-success" target="_blank" rel="noopener" href="https://wa.me/{{ a.telefono|wa }}?text={% filter urlencode %}¡Hola {{ a.nombre }}! Volvió {{ a.variante.product.name }} en talle {{ a.variante.size.name }}. Miralo acá: {{ request.scheme }}://{{ request.get_host }}{{ a.variante.product.get_absolute_url }}{% endfilter %}">WhatsApp</a>
+        <form method="post" action="{% url 'pedidos:marcar_avisado' a.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-dark">Ya avisé</button></form></div></div>
+      {% empty %}<p class="mb-0">Nadie espera un talle que haya vuelto.</p>{% endfor %}</section>
+    <section class="hoja"><h2>Queda poco</h2>
+      {% for v in stock_bajo|slice:":12" %}<div class="renglon"><div><a class="text-dark" href="{% url 'products:detalle_prenda' v.product_id %}">{{ v.product.name }}</a>{% if v.esperan %}<small>{{ v.esperan }} persona{{ v.esperan|pluralize }} espera{{ v.esperan|pluralize:"n" }} este talle</small>{% endif %}</div><span class="talle {% if v.stock %}talle--bajo{% else %}talle--cero{% endif %}">{{ v.size.name }}: {{ v.stock }}</span></div>
+      {% empty %}<p class="mb-0">Hay stock de todo.</p>{% endfor %}</section>
+  </div>
+</div>
+{% endblock %}

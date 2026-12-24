@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}JPEX Store — Botón de arrepentimiento{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 640px;">
+    <h1 class="jpx-section-title mb-4">Arrepentimiento</h1>
+    {% if hecho %}
+    <div class="jpx-hoja">
+        <p class="fs-5">Recibimos tu solicitud. Tu código es <strong>{{ hecho.codigo }}</strong>.</p>
+        <p class="mb-0">Anotalo o sacale una captura ({{ ahora|date:"j/n/Y H:i" }}). Te contactamos por teléfono para coordinar la devolución.</p>
+    </div>
+    {% else %}
+    <p>Si compraste por la página, tenés 10 días corridos desde que recibiste la prenda para arrepentirte. No hace falta cuenta ni explicar el motivo.</p>
+    <form method="post" class="jpx-hoja" novalidate>
+        {% csrf_token %}
+        {% include '_errores.html' %}
+        {% include '_campo.html' with campo=form.pedido_codigo %}
+        {% include '_campo.html' with campo=form.nombre %}
+        {% include '_campo.html' with campo=form.telefono %}
+        {% include '_campo.html' with campo=form.motivo %}
+        <div class="jpx-oculto" aria-hidden="true">{{ form.web }}</div>
+        <button type="submit" class="btn btn-dark rounded-0 w-100 py-3 fw-bold text-uppercase">Quiero devolver la compra</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

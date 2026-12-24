@@ -1,0 +1,8 @@
+<form method="get" class="filtros">
+  {% for a in atajos %}<a class="btn {% if a.activo %}btn-dark{% else %}btn-outline-dark{% endif %}" href="?{{ a.consulta }}">{{ a.texto }}</a>{% endfor %}
+  <label>Desde {{ form.desde }}</label>
+  <label>Hasta {{ form.hasta }}</label>
+  <button class="btn btn-outline-dark">Ver</button>
+</form>
+{% include "_errores.html" %}
+{% for campo in form %}{% for error in campo.errors %}<div class="alert alert-danger rounded-0">{{ error }}</div>{% endfor %}{% endfor %}

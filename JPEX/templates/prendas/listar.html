@@ -1,0 +1,27 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Prendas y stock{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>Prendas y stock</h1><div><a class="btn btn-dark" href="{% url 'products:crear_prenda' %}">+ Agregar prenda</a></div></div>
+<form method="get" class="filtros">
+  <a class="btn {% if quitadas %}btn-outline-dark{% else %}btn-dark{% endif %}" href="{% url 'products:listar_prendas' %}">En la tienda</a>
+  <a class="btn {% if quitadas %}btn-dark{% else %}btn-outline-dark{% endif %}" href="?ver=quitadas">Quitadas</a>
+  {% if quitadas %}<input type="hidden" name="ver" value="quitadas">{% endif %}
+  <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Buscar prenda" aria-label="Buscar prenda">
+  <select class="form-select" name="categoria" aria-label="Categoría"><option value="">Todas</option>{% for c in categorias %}<option value="{{ c.slug }}" {% if c.slug == categoria %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <button class="btn btn-outline-dark">Buscar</button>
+</form>
+<div class="hoja">
+  {% for p in page_obj %}
+  <div class="renglon">
+    <div class="d-flex align-items-center gap-3">
+      {% if p.image %}<img class="mini" src="{{ p.image.url }}" alt="" loading="lazy">{% else %}<span class="mini"></span>{% endif %}
+      <div><a class="fw-bold text-dark" href="{% url 'products:detalle_prenda' p.pk %}">{{ p.name }}</a><small>{{ p.category.name }} · {{ p.price|pesos }}</small></div>
+    </div>
+    <div>{% for v in p.variantes.all %}<span class="talle {% if not v.stock %}talle--cero{% elif v.stock <= 2 %}talle--bajo{% endif %}">{{ v.size.name }}: {{ v.stock }}</span>{% endfor %}
+      <a class="btn btn-sm btn-outline-dark" href="{% url 'products:detalle_prenda' p.pk %}">Agregar o quitar<span class="visually-hidden"> unidades de {{ p.name }}</span></a></div>
+  </div>
+  {% empty %}<p class="mb-0">No hay prendas para mostrar.</p>{% endfor %}
+</div>
+{% include "_paginas.html" %}
+{% endblock %}

@@ -1,0 +1,79 @@
+/* Zona del personal: los mismos colores y letras de la tienda, más tranquila para trabajar. */
+.personal { display: flex; min-height: 100vh; }
+.personal__menu { width: 230px; flex: none; color: #fff; background: var(--ink); border-right: 3px solid var(--accent); }
+.personal__menu .offcanvas-body { display: block; padding: 1.25rem 1rem; }
+/* Bootstrap deja transparente el menú en pantallas grandes: el !important lo repone. */
+@media (min-width: 992px) { .personal .personal__menu { background: var(--ink) !important; } .personal__menu > div { position: sticky; top: 0; } }
+.personal__menu .jpx-logo { display: inline-block; text-decoration: none; }
+.personal__quien { margin: 1rem 0; font-size: .92rem; color: var(--muted-on-ink); }
+.personal__quien strong { display: block; color: #fff; }
+.personal__menu ul { padding: 0; margin: 0 0 1rem; list-style: none; }
+.personal__menu h2 { margin: 1rem 0 .3rem .6rem; font-family: var(--font-label); font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mustard); }
+.personal__menu li a, .personal__menu li button {
+    display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 42px; padding: .3rem .6rem;
+    font-family: var(--font-label); font-weight: 700; font-size: 1.12rem; letter-spacing: .06em; text-transform: uppercase;
+    color: #fff; text-decoration: none; background: none; border: 0;
+}
+.personal__menu li a:hover, .personal__menu li button:hover { background: var(--ink-2); }
+.personal__menu li a[aria-current] { background: var(--accent); }
+.personal__main { flex: 1; min-width: 0; padding: 1.5rem; }
+.personal__barra { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; background: var(--ink); }
+.personal h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+.personal h2 { font-family: var(--font-label); font-weight: 700; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .04em; }
+.personal__menu h2 { font-size: .95rem; }
+.personal .btn { border-radius: 0; font-weight: 600; }
+.personal .form-control, .personal .form-select { border-color: var(--ink); border-radius: 0; }
+
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+.cabecera h1 { margin: 0; }
+.cabecera > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hoja { padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; background: var(--bone); border: 2px solid var(--ink); }
+.hoja--angosta { max-width: 640px; }
+.hoja .table { margin: 0; --bs-table-bg: transparent; }
+.hoja .table th { white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.renglon { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid #d8d0c0; }
+.renglon:last-child { border-bottom: 0; }
+.renglon small { display: block; color: var(--muted); }
+.filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin-bottom: 1.25rem; }
+.filtros .form-control, .filtros .form-select { width: auto; }
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.ficha { padding: .8rem 1rem; background: var(--bone); border: 2px solid var(--ink); }
+.ficha span { display: block; font-size: .92rem; color: var(--muted); }
+.ficha strong { font-size: 1.6rem; line-height: 1.2; }
+.ficha--fuerte { color: #fff; background: var(--ink); }
+.ficha--fuerte span { color: var(--muted-on-ink); }
+.mini { width: 52px; height: 60px; object-fit: contain; background: #fff; border: 1px solid var(--ink); }
+.estado { display: inline-block; padding: .1rem .5rem; font-size: .85rem; font-weight: 600; border: 1px solid var(--ink); white-space: nowrap; }
+.estado--nuevo { background: var(--mustard); }
+.estado--confirmado, .estado--listo { color: #fff; background: var(--denim); }
+.estado--entregado { color: #fff; background: #2c6e3f; }
+.estado--cancelado { color: var(--muted); }
+.talle { display: inline-block; min-width: 3.4rem; padding: .1rem .4rem; margin: 0 .2rem .2rem 0; font-size: .9rem; text-align: center; border: 1px solid var(--ink); }
+.talle--bajo { background: var(--mustard); }
+.talle--cero { color: #fff; background: var(--accent-deep); }
+.opciones > div { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+
+/* Gráfico de Números: columnas finas sobre una sola línea de base */
+.leyenda { display: flex; gap: 1.2rem; font-size: .92rem; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; margin-right: .4rem; }
+.c-entro { background: #24509f; }
+.c-salio { background: #d42a14; }
+.grafico { position: relative; display: flex; gap: .5rem; height: 220px; margin: 1.4rem 0 2.4rem 4.6rem; border-bottom: 1px solid var(--muted); }
+.grafico__guia { position: absolute; left: 0; right: 0; border-top: 1px solid #ddd5c5; }
+.grafico__guia span { position: absolute; right: 100%; padding-right: .5rem; font-size: .8rem; color: var(--muted); transform: translateY(-50%); white-space: nowrap; }
+.grafico__tramo { position: relative; flex: 1; display: flex; justify-content: center; align-items: flex-end; gap: 2px; height: 100%; }
+.grafico__tramo:hover, .grafico__tramo:focus { background: rgba(18, 16, 19, .05); outline: 0; }
+.grafico__col { width: 40%; max-width: 24px; border-radius: 4px 4px 0 0; }
+.grafico__eje { position: absolute; top: 100%; padding-top: .35rem; font-size: .8rem; color: var(--muted); text-align: center; }
+.grafico__dato { position: absolute; bottom: 60%; z-index: 3; display: none; padding: .5rem .7rem; font-size: .85rem; color: #fff; background: var(--ink); white-space: nowrap; pointer-events: none; }
+.grafico__tramo:hover .grafico__dato, .grafico__tramo:focus .grafico__dato { display: block; }
+.grafico__tramo:first-of-type .grafico__dato { left: 0; }
+.grafico__tramo:last-child .grafico__dato { right: 0; }
+.barra-fila { display: grid; grid-template-columns: minmax(90px, 42%) 1fr 2.5rem; align-items: center; gap: .6rem; padding: .25rem 0; font-size: .95rem; }
+.barra-fila b { display: block; height: 14px; background: #24509f; border-radius: 0 4px 4px 0; }
+
+@media (max-width: 575.98px) {
+    .personal__main { padding: 1rem .75rem; }
+    .grafico__eje { font-size: .68rem; }
+}

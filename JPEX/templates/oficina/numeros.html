@@ -1,0 +1,50 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Números{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>Números</h1><span>Del {{ desde|date:"j/n/Y" }} al {{ hasta|date:"j/n/Y" }}</span></div>
+{% include "_periodo.html" %}
+<div class="fichas">
+  <div class="ficha"><span>Entró</span><strong>{{ resumen.entro|pesos }}</strong></div>
+  <div class="ficha"><span>Salió</span><strong>{{ resumen.salio|pesos }}</strong></div>
+  <div class="ficha ficha--fuerte"><span>Quedó</span><strong>{{ resumen.quedo|pesos }}</strong></div>
+  <div class="ficha"><span>Ventas</span><strong>{{ resumen.ventas }}</strong></div>
+  <div class="ficha"><span>Promedio por venta</span><strong>{{ resumen.promedio|pesos }}</strong></div>
+</div>
+<section class="hoja">
+  <h2>Lo que entró y lo que salió</h2>
+  <div class="leyenda"><span><i class="c-entro"></i>Entró</span><span><i class="c-salio"></i>Salió</span></div>
+  <div class="grafico" role="group" aria-label="Lo que entró y salió en cada tramo. Los números están en la tabla de abajo.">
+    <div class="grafico__guia" style="top: 0"><span>{{ resumen.serie.tope|pesos }}</span></div>
+    <div class="grafico__guia" style="top: 50%"><span>{{ resumen.serie.medio|pesos }}</span></div>
+    {% for f in resumen.serie.filas %}
+    <section class="grafico__tramo" tabindex="0" aria-label="{{ f.etiqueta }}: entró {{ f.entro|pesos }}, salió {{ f.salio|pesos }}">
+      <div class="grafico__col c-entro" style="height: {{ f.alto_entro }}%"></div><div class="grafico__col c-salio" style="height: {{ f.alto_salio }}%"></div>
+      <span class="grafico__eje">{{ f.etiqueta }}</span>
+      <span class="grafico__dato"><strong>{{ f.etiqueta }}</strong><br>Entró {{ f.entro|pesos }}<br>Salió {{ f.salio|pesos }}<br>Quedó {{ f.quedo|pesos }}</span>
+    </section>
+    {% endfor %}
+  </div>
+  <details><summary>Ver en una tabla</summary><div class="table-responsive"><table class="table table-sm mt-2"><thead><tr><th>Período</th><th class="num">Entró</th><th class="num">Salió</th><th class="num">Quedó</th></tr></thead><tbody>{% for f in resumen.serie.filas %}<tr><td>{{ f.etiqueta }}</td><td class="num">{{ f.entro|pesos }}</td><td class="num">{{ f.salio|pesos }}</td><td class="num">{{ f.quedo|pesos }}</td></tr>{% endfor %}</tbody></table></div></details>
+</section>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="hoja"><h2>Cómo pagaron</h2>{% for texto, monto in resumen.por_forma %}<div class="renglon"><span>{{ texto }}</span><strong>{{ monto|pesos }}</strong></div>{% endfor %}</section>
+    <section class="hoja"><h2>En qué se gastó</h2>{% for g in resumen.por_categoria %}<div class="renglon"><span>{{ g.categoria__nombre }}</span><strong>{{ g.monto_total|pesos }}</strong></div>{% empty %}<p class="mb-0">Sin gastos en este período.</p>{% endfor %}</section>
+    <section class="hoja"><h2>Lo más vendido</h2>{% for f in resumen.mas_vendidas %}<div class="barra-fila"><span>{{ f.variante__product__name }}</span><b style="width: {{ f.largo }}%"></b><span class="num">{{ f.n }}</span></div>{% empty %}<p class="mb-0">Todavía no hay ventas.</p>{% endfor %}</section>
+  </div>
+  <div class="col-lg-6">
+    <section class="hoja"><h2>🧪 Qué aporta JPEX LAB</h2>
+      {% with lab=resumen.lab %}
+      <div class="fichas">
+        <div class="ficha"><span>Pruebas</span><strong>{{ lab.pruebas }}</strong></div>
+        <div class="ficha"><span>Prendas vendidas online que antes se probaron</span><strong>{% if lab.porcentaje_ventas is None %}-{% else %}{{ lab.porcentaje_ventas }}%{% endif %}</strong></div>
+        <div class="ficha"><span>Dijeron que el talle fue el esperado</span><strong>{% if lab.acierto is None %}-{% else %}{{ lab.acierto }}%{% endif %}</strong><span>{{ lab.opinaron }} opini{{ lab.opinaron|pluralize:"ón,ones" }}</span></div>
+      </div>
+      <h3 class="h6 fw-bold">Lo más probado</h3>{% for f in lab.mas_probadas %}<div class="barra-fila"><span>{{ f.product__name }}</span><b style="width: {{ f.largo }}%"></b><span class="num">{{ f.n }}</span></div>{% empty %}<p>Sin pruebas en este período.</p>{% endfor %}
+      <h3 class="h6 fw-bold mt-3">Talles que recomendó</h3>{% for f in lab.talles %}<div class="barra-fila"><span>{{ f.recommended_size }}</span><b style="width: {{ f.largo }}%"></b><span class="num">{{ f.n }}</span></div>{% endfor %}
+      {% endwith %}</section>
+    <section class="hoja"><h2>Qué conviene reponer</h2>{% for e in resumen.esperados %}<div class="renglon"><span>{{ e.variante__product__name }}, talle {{ e.variante__size__name }}</span><strong>{{ e.n }} espera{{ e.n|pluralize:"n" }}</strong></div>{% empty %}<p class="mb-0">Nadie está esperando un talle.</p>{% endfor %}</section>
+  </div>
+</div>
+{% endblock %}

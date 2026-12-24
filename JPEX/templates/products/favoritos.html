@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}JPEX Store — Favoritos{% endblock %}
+{% block content %}
+<header class="jpx-pagehead jpx-halftone">
+    <div class="container">
+        <span class="jpx-eyebrow">Lo que te gustó</span>
+        <h1 class="jpx-pagehead__title">Favoritos</h1>
+        <p class="jpx-pagehead__sub">Quedan guardados en este navegador.</p>
+    </div>
+</header>
+<div class="container pt-4" data-favoritos="{{ request.GET.ids }}">
+    <div class="row g-3 g-md-4">
+        {% for product in products %}
+        <div class="col-6 col-md-4 col-xl-3 reveal">{% include 'products/_card.html' %}</div>
+        {% empty %}
+        <div class="col-12"><div class="jpx-empty">Todavía no guardaste prendas. Tocá el ♡ de las que te gusten. <a href="{% url 'products:catalog' %}">Ver el catálogo</a>.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

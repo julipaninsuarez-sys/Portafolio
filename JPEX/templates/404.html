@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}JPEX Store — No encontramos esa página{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="jpx-section-title">No encontramos esa página</h1>
+    <p class="fs-5 my-4">Puede que la prenda ya no esté o que el link esté mal escrito.</p>
+    <a class="jpx-btn" href="{% url 'products:home' %}">Volver al inicio</a>
+</div>
+{% endblock %}

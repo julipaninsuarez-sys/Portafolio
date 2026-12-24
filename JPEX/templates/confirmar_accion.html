@@ -1,0 +1,12 @@
+{% extends "base_personal.html" %}
+{% block titulo %}Confirmar{% endblock %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<form method="post" class="hoja hoja--angosta">
+  {% csrf_token %}
+  <p class="fs-5 fw-bold">{{ objeto }}</p>
+  <p>{{ mensaje }}</p>
+  <button type="submit" class="btn {{ clase_boton|default:'btn-danger' }}">{{ texto_boton }}</button>
+  <a class="btn btn-outline-dark" href="{{ url_volver }}">Volver</a>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Pedidos{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>Pedidos</h1><div><a class="btn btn-dark" href="{% url 'pedidos:mostrador' %}">Vender en el local</a></div></div>
+<form method="get" class="filtros">
+  <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Código, nombre o teléfono" aria-label="Buscar">
+  <select class="form-select" name="estado" aria-label="Estado"><option value="">Todos</option>{% for c, t in estados %}<option value="{{ c }}" {% if c == estado %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <button class="btn btn-outline-dark">Buscar</button>
+</form>
+<div class="hoja table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Pago</th><th class="num">Total</th></tr></thead><tbody>
+{% for p in page_obj %}<tr><td><a class="fw-bold text-dark" href="{{ p.get_absolute_url }}">{{ p.codigo }}</a></td><td>{{ p.nombre }}</td><td>{{ p.creado|date:"j/n/y" }}</td><td><span class="estado estado--{{ p.estado }}">{{ p.get_estado_display }}</span></td><td>{% if p.esta_pago %}Pago{% elif p.estado == 'cancelado' %}-{% else %}Falta{% endif %}</td><td class="num">{{ p.total|pesos }}</td></tr>
+{% empty %}<tr><td colspan="6">No hay pedidos con esa búsqueda.</td></tr>{% endfor %}</tbody></table></div>
+{% include "_paginas.html" %}
+{% endblock %}

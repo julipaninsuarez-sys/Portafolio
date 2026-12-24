@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}JPEX Store — No podés entrar acá{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="jpx-section-title">No podés entrar acá</h1>
+    <p class="fs-5 my-4">Tu usuario no tiene permiso para ver esta pantalla.</p>
+    <a class="jpx-btn" href="{% url 'products:home' %}">Volver al inicio</a>
+</div>
+{% endblock %}

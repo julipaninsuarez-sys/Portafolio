@@ -1,0 +1,16 @@
+{% extends "base_personal.html" %}
+{% load static %}
+{% block titulo %}Vender{% endblock %}
+{% block contenido %}
+<h1>Vender en el local</h1>
+<p>Se cobra y se entrega en el momento. Por transferencia se aplica el {{ descuento_transferencia }}%.</p>
+<form method="post" class="hoja hoja--angosta" id="venta" novalidate>{% csrf_token %}{{ renglones.management_form }}
+  {% for error in renglones.non_form_errors %}<div class="alert alert-danger rounded-0">{{ error }}</div>{% endfor %}
+  <div id="renglones">{% for r in renglones %}{% include "pedidos/_renglon.html" %}{% endfor %}</div>
+  <template id="renglonVacio">{% include "pedidos/_renglon.html" with r=renglones.empty_form %}</template>
+  <button type="button" class="btn btn-outline-dark" id="agregarRenglon">+ Agregar otra prenda</button>
+  <div class="mt-3">{% include "_campo.html" with campo=form.forma %}{% include "_campo.html" with campo=form.nombre %}</div>
+  <button class="btn btn-dark">Cobrar y entregar</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/mostrador.js' %}"></script>{% endblock %}

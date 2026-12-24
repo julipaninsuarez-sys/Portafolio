@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load tienda %}
+{% block title %}JPEX Store — Pedido {{ pedido.codigo }}{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 860px;"{% if recien %} data-vaciar-carrito{% endif %}>
+    <h1 class="jpx-section-title mb-3">{% if recien %}¡Recibimos tu pedido!{% else %}Tu pedido{% endif %}</h1>
+    <p class="fs-5">Código <strong>{{ pedido.codigo }}</strong> · {{ pedido.creado|date:"j/n/Y" }}</p>
+
+    {% if pedido.estado == 'cancelado' %}
+    <div class="alert alert-secondary rounded-0 border-dark">Este pedido está cancelado.</div>
+    {% else %}
+    <ol class="jpx-pasos">
+        <li class="is-hecho">Recibido</li>
+        <li class="{% if pedido.estado != 'nuevo' %}is-hecho{% endif %}">Confirmado</li>
+        <li class="{% if pedido.esta_pago %}is-hecho{% endif %}">Pago</li>
+        <li class="{% if pedido.estado == 'listo' or pedido.estado == 'entregado' %}is-hecho{% endif %}">Listo</li>
+        <li class="{% if pedido.estado == 'entregado' %}is-hecho{% endif %}">Entregado</li>
+    </ol>
+    {% endif %}
+
+    {% if pedido.estado == 'nuevo' %}
+    <div class="jpx-hoja mb-4">
+        <p>Mandanos el pedido por WhatsApp así lo vemos más rápido. Te confirmamos el stock y cómo pagar.</p>
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-success rounded-0 w-100 py-3 fw-bold text-uppercase">📲 Avisar por WhatsApp</a>
+        <p class="small text-muted mt-3 mb-0">Guardá esta página: es tu link para seguir el pedido.</p>
+    </div>
+    {% elif not pedido.esta_pago and pedido.estado != 'cancelado' and pedido.forma_pago == 'transferencia' %}
+    <div class="jpx-hoja mb-4">Ya está confirmado. Transferí <strong>{{ pedido.total|pesos }}</strong> al alias <strong>{{ pago_alias }}</strong> y mandanos el comprobante por <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>.</div>
+    {% endif %}
+
+    <div class="jpx-hoja">
+        {% for item in pedido.items.all %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+            <span>{{ item.cantidad }} × <strong>{{ item.variante.product.name }}</strong> <span class="text-muted">talle {{ item.variante.size.name }}{% if item.color %}, {{ item.color }}{% endif %}</span></span>
+            <span>{{ item.importe|pesos }}</span>
+        </div>
+        {% endfor %}
+        {% if pedido.descuento %}<div class="d-flex justify-content-between pt-2"><span>Descuento {{ pedido.descuento_pct }}%</span><span>-{{ pedido.descuento|pesos }}</span></div>{% endif %}
+        <div class="d-flex justify-content-between pt-2 fs-4 fw-bold"><span>Total</span><span>{{ pedido.total|pesos }}</span></div>
+        <p class="small text-muted mb-0">{{ pedido.get_forma_pago_display }} · {{ pedido.get_entrega_display }}</p>
+    </div>
+
+    {% if sin_opinar %}
+    <h2 class="jpx-section-title mt-5 mb-3">¿Cómo te quedó?</h2>
+    {% for item in sin_opinar %}
+    <form method="post" action="{% url 'pedidos:opinar' pedido.token item.pk %}" class="jpx-hoja mb-3">
+        {% csrf_token %}
+        <h3 class="h5 fw-bold">{{ item.variante.product.name }}, talle {{ item.variante.size.name }}</h3>
+        <div class="row g-3">
+            <label class="col-md-6 fw-bold">¿Qué te pareció? {{ form_opinion.puntaje }}</label>
+            <label class="col-md-6 fw-bold">¿Cómo te quedó el talle? {{ form_opinion.calce }}</label>
+            <label class="col-12 fw-bold">Contanos (opcional) {{ form_opinion.texto }}</label>
+        </div>
+        <button class="btn btn-dark rounded-0 mt-3 fw-bold text-uppercase">Enviar opinión</button>
+    </form>
+    {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

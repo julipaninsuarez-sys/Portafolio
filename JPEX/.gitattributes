@@ -1,0 +1,3 @@
+# Los .bat necesitan finales de línea de Windows para que cmd los lea bien.
+*.bat text eol=crlf
+*.sh text eol=lf

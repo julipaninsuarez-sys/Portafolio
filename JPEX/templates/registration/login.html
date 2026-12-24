@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}JPEX Store — Personal{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 460px;">
+    <h1 class="jpx-section-title mb-4">Personal</h1>
+    <form method="post" class="jpx-hoja">
+        {% csrf_token %}
+        {% include '_errores.html' %}
+        <div class="mb-3"><label class="form-label fw-bold" for="id_username">Usuario</label><input class="form-control" name="username" id="id_username" value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required></div>
+        <div class="mb-3"><label class="form-label fw-bold" for="id_password">Clave</label><input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-dark rounded-0 w-100 py-3 fw-bold text-uppercase">Entrar</button>
+    </form>
+    <p class="mt-3 small text-muted">¿Compraste algo? No necesitás cuenta: seguí tu pedido con el link que te dimos.</p>
+</div>
+{% endblock %}

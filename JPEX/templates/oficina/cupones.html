@@ -1,0 +1,8 @@
+{% extends "base_personal.html" %}
+{% block titulo %}Cupones{% endblock %}
+{% block contenido %}
+<h1>Cupones</h1>
+<p>No se suman con el {{ descuento_transferencia }}% por transferencia: vale el descuento más grande.</p>
+<div class="row g-4"><div class="col-lg-7"><div class="hoja">{% for c in cupones %}<div class="renglon"><div><strong>{{ c.codigo }}</strong> · {{ c.porcentaje }}%<small>Del {{ c.desde|date:"j/n/Y" }} al {{ c.hasta|date:"j/n/Y" }} · usado {{ c.usos }}{% if c.usos_maximos %} de {{ c.usos_maximos }}{% endif %} · {{ c.motivo_no_sirve|default:"Se puede usar" }}</small></div><form method="post" action="{% url 'oficina:cambiar_cupon' c.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-dark">{% if c.activo %}Apagar{% else %}Activar{% endif %}</button></form></div>{% empty %}<p class="mb-0">Todavía no hay cupones.</p>{% endfor %}</div></div>
+<div class="col-lg-5"><form method="post" class="hoja" novalidate>{% csrf_token %}<h2>Nuevo cupón</h2>{% include "_errores.html" %}{% for campo in form %}{% include "_campo.html" %}{% endfor %}<button class="btn btn-dark">Crear cupón</button></form></div></div>
+{% endblock %}

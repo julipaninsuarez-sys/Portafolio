@@ -1,0 +1,26 @@
+<article class="jpx-card h-100">
+    <div class="jpx-stage">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+        {% else %}
+        <span class="jpx-stage__noimg" aria-hidden="true">JPEX</span>
+        {% endif %}
+        <span class="jpx-card__tag">{{ product.category.name }}</span>
+        {% if not product.stock_total %}<span class="jpx-card__agotada">Agotada</span>{% endif %}
+        <button type="button" class="jpx-fav" data-id="{{ product.id|stringformat:'d' }}" aria-pressed="false" aria-label="Guardar {{ product.name }} en favoritos"><span aria-hidden="true">♡</span></button>
+    </div>
+    <div class="jpx-card__body">
+        <h3 class="jpx-card__name">
+            <a class="stretched-link" href="{% url 'products:detail' product.slug %}">{{ product.name }}</a>
+        </h3>
+        <div class="jpx-card__meta">
+            <span class="jpx-card__price">${{ product.price|floatformat:"0g" }}</span>
+            {% if product.sizes.all %}
+            <span class="jpx-card__sizes">
+                {% for s in product.sizes.all %}{{ s.name }}{% if not forloop.last %} · {% endif %}{% endfor %}
+            </span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="jpx-card__cta" aria-hidden="true">Ver detalles <span>&rarr;</span></div>
+</article>

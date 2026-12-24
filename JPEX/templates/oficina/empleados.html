@@ -1,0 +1,9 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Empleados{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>Empleados</h1><div><a class="btn btn-dark" href="{% url 'oficina:crear_empleado' %}">+ Nuevo empleado</a></div></div>
+<div class="hoja">{% for e in empleados %}<div class="renglon"><div><a class="fw-bold text-dark" href="{{ e.get_absolute_url }}">{{ e.nombre }}</a><small>{{ e.get_puesto_display }} · {% if e.usuario %}entra como {{ e.usuario.username }}{% else %}sin acceso{% endif %}</small></div><span>{{ e.sueldo|pesos }} por mes</span></div>{% endfor %}
+<div class="renglon"><strong>Total de sueldos</strong><strong>{{ total|pesos }}</strong></div></div>
+{% if bajas %}<div class="hoja"><h2>Ya no trabajan</h2>{% for e in bajas %}<div class="renglon"><a class="text-dark" href="{{ e.get_absolute_url }}">{{ e.nombre }}</a><span>hasta el {{ e.egreso|date:"j/n/Y" }}</span></div>{% endfor %}</div>{% endif %}
+{% endblock %}

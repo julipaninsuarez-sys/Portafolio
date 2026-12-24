@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}JPEX Store — Inicio{% endblock %}
+
+{% block content %}
+<!-- Sección Principal (Hero) -->
+<section class="jpx-hero jpx-halftone">
+    <!-- data-interval: cada cuánto cambia. data-fade: cuánto dura el fundido. En milisegundos. -->
+    <div class="jpx-hero__slides" data-interval="8000" data-fade="2000" aria-hidden="true">
+        <img class="jpx-hero__slide is-active" src="{% static 'img/hero/carne-viva.webp' %}" alt="" fetchpriority="high">
+        <img class="jpx-hero__slide" data-src="{% static 'img/hero/lo-que-mira.webp' %}" alt="">
+        <img class="jpx-hero__slide" data-src="{% static 'img/hero/la-fosa.webp' %}" alt="">
+        <img class="jpx-hero__slide" data-src="{% static 'img/hero/grabado.webp' %}" alt="">
+    </div>
+    <div class="container py-5">
+        <div class="row align-items-center g-5 py-lg-4">
+            <div class="col-12 col-lg-6">
+                <span class="jpx-eyebrow">Colección Masculina</span>
+                <h1 class="jpx-hero__title">JPEX <span>Store</span></h1>
+                <p class="jpx-hero__lead">
+                    Rock, metal y cultura popular estampados en remeras, buzos y musculosas.
+                </p>
+                <a href="{% url 'products:catalog' %}" class="jpx-btn">Ver Catálogo</a>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="jpx-fan">
+                    {% for product in hero_products %}
+                    <a class="jpx-fan-card" href="{% url 'products:detail' product.slug %}">
+                        <div class="jpx-stage">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}"
+                                     class="card-img-top rounded-0"
+                                     style="height: 320px; object-fit: contain; background-color: #f8f9fa; padding: 12px;">
+                                {% else %}
+                                    <div class="d-flex align-items-center justify-content-center bg-light text-muted fw-bold"
+                                    style="height: 320px;">
+                                    SIN IMAGEN
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="jpx-fan-card__label">
+                            <span>{{ product.name }}</span>
+                            <span>${{ product.price|floatformat:"0g" }}</span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cinta con las categorías -->
+{% if categories %}
+<div class="jpx-marquee" aria-hidden="true">
+    <div class="jpx-marquee__track">
+        {% for copy in "12" %}
+        <div class="jpx-marquee__group">
+            {% for repeat in "1234" %}
+                {% for category in categories %}
+                <span>{{ category.name }}</span><i>&#10022;</i>
+                {% endfor %}
+                <span>JPEX Store</span><i>&#10022;</i>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Sección de Categorías -->
+<section class="container mt-5 pt-3 mb-5">
+    <div class="jpx-section-head">
+        <h2 class="jpx-section-title">Categorías</h2>
+    </div>
+    <div class="jpx-cats">
+        {% for category in categories %}
+        <a href="{% url 'products:catalog_by_category' category.slug %}" class="jpx-cat reveal">
+            <h3 class="jpx-cat__name">{{ category.name }}</h3>
+            <span class="jpx-cat__go">Ver prendas <span>&rarr;</span></span>
+        </a>
+        {% empty %}
+        <p class="text-muted">Muy pronto, nuevas categorías.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Sección de Productos Destacados -->
+<section class="container mb-5">
+    <div class="jpx-section-head">
+        <h2 class="jpx-section-title">Productos Destacados</h2>
+        <a href="{% url 'products:catalog' %}" class="jpx-link">Ver todo el catálogo <span>&rarr;</span></a>
+    </div>
+
+    <div class="row g-3 g-md-4">
+        {% for product in featured_products %}
+        <div class="col-6 col-lg-3 reveal">
+            {% include 'products/_card.html' %}
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="jpx-empty">Muy pronto, nuevas prendas.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<script src="{% static 'js/hero-slides.js' %}" defer></script>
+{% endblock %}

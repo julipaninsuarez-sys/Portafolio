@@ -1,0 +1,46 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}{{ pedido.codigo }}{% endblock %}
+{% block contenido %}
+<div class="cabecera"><h1>{{ pedido.codigo }}</h1><div><span class="estado estado--{{ pedido.estado }} fs-6">{{ pedido.get_estado_display }}</span>{% if pedido.esta_pago %}<span class="estado estado--entregado fs-6">Pago</span>{% endif %}</div></div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="hoja">
+      <h2>Prendas</h2>
+      {% for i in pedido.items.all %}
+      <div class="renglon"><div class="d-flex gap-3 align-items-center">{% if i.variante.product.image %}<img class="mini" src="{{ i.variante.product.image.url }}" alt="">{% endif %}<div><strong>{{ i.cantidad }} × {{ i.variante.product.name }}</strong><small>Talle {{ i.variante.size.name }}{% if i.color %} · {{ i.color }}{% endif %}{% if i.probada_en_lab %} · 🧪 La probó en el Lab{% endif %}{% if pedido.estado == 'nuevo' %} · hay {{ i.variante.stock }}{% endif %}</small></div></div>
+        <div class="d-flex gap-2 align-items-center">{{ i.importe|pesos }}{% if form_renglon %}<form method="post" action="{% url 'pedidos:quitar_item' pedido.pk i.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">− Quitar<span class="visually-hidden"> {{ i.variante }}</span></button></form>{% endif %}</div></div>
+      {% endfor %}
+      <table class="table table-sm mt-2"><tr><td>Subtotal</td><td class="num">{{ pedido.subtotal|pesos }}</td></tr>
+        {% if pedido.descuento_pct %}<tr><td>Descuento {{ pedido.descuento_pct }}%{% if pedido.cupon %} (cupón {{ pedido.cupon.codigo }}){% endif %}</td><td class="num">-{{ pedido.descuento|pesos }}</td></tr>{% endif %}
+        <tr class="fs-5"><th>Total</th><th class="num">{{ pedido.total|pesos }}</th></tr></table>
+      {% if form_renglon %}
+      <form method="post" action="{% url 'pedidos:agregar_item' pedido.pk %}" class="d-flex flex-wrap gap-2 mt-3">{% csrf_token %}
+        <div class="flex-grow-1"><label class="visually-hidden" for="id_variante">Prenda</label>{{ form_renglon.variante }}</div><div style="width: 5rem"><label class="visually-hidden" for="id_cantidad">Cantidad</label>{{ form_renglon.cantidad }}</div><button class="btn btn-outline-dark">+ Agregar</button></form>
+      {% endif %}
+    </section>
+    {% if pedido.pagos.all %}<section class="hoja"><h2>Pagos</h2>{% for p in pedido.pagos.all %}<div class="renglon"><span>{{ p.fecha|date:"j/n/Y" }} · {{ p.get_tipo_display }} · {{ p.get_forma_display }}{% if p.quien %} · {{ p.quien }}{% endif %}</span><strong>{% if p.tipo == 'devolucion' %}-{% endif %}{{ p.monto|pesos }}</strong></div>{% endfor %}</section>{% endif %}
+  </div>
+  <div class="col-lg-5">
+    <section class="hoja">
+      <h2>{{ pedido.nombre }}</h2>
+      <p>{{ pedido.get_canal_display }} · {{ pedido.creado|date:"j/n/Y H:i" }}<br>{{ pedido.get_entrega_display }}{% if pedido.direccion %}: {{ pedido.direccion }}{% endif %}<br>Paga con {{ pedido.get_forma_pago_display|lower }}</p>
+      {% if pedido.nota %}<p class="fw-bold">“{{ pedido.nota }}”</p>{% endif %}
+      {% if pedido.telefono %}<a class="btn btn-success w-100" target="_blank" rel="noopener" href="https://wa.me/{{ pedido.telefono|wa }}?text={% filter urlencode %}{% if pedido.estado == 'nuevo' %}¡Hola {{ pedido.nombre }}! Recibimos tu pedido {{ pedido.codigo }}.{% elif pedido.estado == 'entregado' %}¡Hola {{ pedido.nombre }}! ¿Cómo te quedó? Contanos acá:{% elif not pedido.esta_pago %}¡Hola {{ pedido.nombre }}! Tu pedido {{ pedido.codigo }} está confirmado. El total es {{ pedido.total|pesos }}{% if pedido.forma_pago == 'transferencia' %} y el alias es {{ pago_alias }}{% endif %}.{% else %}¡Hola {{ pedido.nombre }}! Tu pedido {{ pedido.codigo }} está pago{% if pedido.estado == 'listo' %} y listo para entregar{% endif %}.{% endif %} {{ link_seguimiento }}{% endfilter %}">Escribirle por WhatsApp</a>{% endif %}
+    </section>
+    {% if pedido.estado == 'nuevo' %}
+    <section class="hoja"><h2>Responder</h2><p>Al confirmar se descuentan las unidades del stock.</p><form method="post" action="{% url 'pedidos:confirmar' pedido.pk %}">{% csrf_token %}<button class="btn btn-dark w-100">Confirmar pedido</button></form></section>
+    {% elif pedido.estado == 'confirmado' or pedido.estado == 'listo' %}
+      {% if not pedido.esta_pago %}
+      <section class="hoja"><h2>Registrar el pago</h2><form method="post" action="{% url 'pedidos:cobrar' pedido.pk %}">{% csrf_token %}{% include "_campo.html" with campo=form_cobro.forma %}<p class="small">El {{ descuento_transferencia }}% es solo por transferencia: si cambia la forma, el total se recalcula.</p>{% include "_campo.html" with campo=form_cobro.revisado %}<button class="btn btn-dark w-100">Registrar pago</button></form></section>
+      {% endif %}
+      <section class="hoja d-grid gap-2">
+        {% if pedido.estado == 'confirmado' %}<form method="post" action="{% url 'pedidos:marcar_listo' pedido.pk %}">{% csrf_token %}<button class="btn btn-outline-dark w-100">Ya está preparado</button></form>{% endif %}
+        <form method="post" action="{% url 'pedidos:entregar' pedido.pk %}">{% csrf_token %}<button class="btn btn-dark w-100" {% if not pedido.esta_pago %}disabled{% endif %}>Entregado</button></form>
+        {% if not pedido.esta_pago %}<small>Para entregarlo, primero registrá el pago.</small>{% endif %}
+      </section>
+    {% endif %}
+    {% if pedido.estado != 'cancelado' %}<a class="btn btn-link text-danger" href="{% url 'pedidos:cancelar' pedido.pk %}">{% if pedido.estado == 'entregado' %}Devolver la compra{% else %}Cancelar el pedido{% endif %}</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

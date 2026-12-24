@@ -1,0 +1,3 @@
+{% for mensaje in messages %}
+<div class="alert alert-{{ mensaje.tags }} rounded-0 border-dark" role="{% if mensaje.level >= 40 %}alert{% else %}status{% endif %}">{{ mensaje }}</div>
+{% endfor %}

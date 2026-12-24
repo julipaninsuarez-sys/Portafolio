@@ -1,0 +1,8 @@
+{% extends "base_personal.html" %}
+{% block titulo %}Historial{% endblock %}
+{% block contenido %}
+<h1>Historial</h1>
+<form method="get" class="filtros"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Persona, prenda o código" aria-label="Buscar"><button class="btn btn-outline-dark">Buscar</button></form>
+<div class="hoja">{% for r in page_obj %}<div class="renglon"><span><strong>{{ r.quien }}</strong> {{ r.get_accion_display|lower }} {{ r.objeto }}</span><span class="text-muted">{{ r.fecha|date:"j/n/Y H:i" }}</span></div>{% empty %}<p class="mb-0">Acá queda anotado lo que hace el personal.</p>{% endfor %}</div>
+{% include "_paginas.html" %}
+{% endblock %}

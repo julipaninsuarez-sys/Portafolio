@@ -1,0 +1,47 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}{{ prenda.name }}{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <h1>{{ prenda.name }}</h1>
+  <div>
+    {% if prenda.available %}<a class="btn btn-outline-dark" href="{{ prenda.get_absolute_url }}">Ver en la tienda</a>{% endif %}
+    <a class="btn btn-dark" href="{% url 'products:editar_prenda' prenda.pk %}">Editar</a>
+    <a class="btn {% if prenda.available %}btn-outline-danger{% else %}btn-dark{% endif %}" href="{% url 'products:quitar_prenda' prenda.pk %}">{% if prenda.available %}Quitar de la tienda{% else %}Volver a publicar{% endif %}</a>
+  </div>
+</div>
+{% if not prenda.available %}<div class="alert alert-warning rounded-0">Está quitada: los clientes no la ven.</div>{% endif %}
+<div class="row g-4">
+  <div class="col-md-4 col-xl-3">
+    <div class="hoja">{% if prenda.image %}<img class="img-fluid" src="{{ prenda.image.url }}" alt="{{ prenda.name }}">{% else %}<p>Sin foto: JPEX LAB la necesita para probarla.</p>{% endif %}
+      <p class="mt-3 mb-0">{{ prenda.category.name }}<br><strong class="fs-4">{{ prenda.price|pesos }}</strong></p></div>
+  </div>
+  <div class="col-md-8 col-xl-9">
+    <div class="hoja">
+      <h2>Unidades por talle</h2>
+      {% for v in prenda.variantes.all %}
+      <div class="renglon">
+        <span class="talle fs-5 {% if not v.stock %}talle--cero{% elif v.stock <= 2 %}talle--bajo{% endif %}">{{ v.size.name }}: <strong>{{ v.stock }}</strong></span>
+        <form method="post" action="{% url 'products:mover_stock' v.pk %}" class="d-flex flex-wrap gap-2">
+          {% csrf_token %}
+          <input class="form-control" style="width: 5rem" type="number" name="cantidad" value="1" min="1" max="999" aria-label="Cantidad, talle {{ v.size.name }}">
+          <select class="form-select w-auto" name="motivo" aria-label="Motivo">{% for clave, texto in motivos %}<option value="{{ clave }}">{{ texto }}</option>{% endfor %}</select>
+          <button class="btn btn-dark" name="accion" value="agregar">+ Agregar</button>
+          <button class="btn btn-outline-danger" name="accion" value="quitar">− Quitar</button>
+        </form>
+        {% if not v.stock %}<form method="post" action="{% url 'products:quitar_talle' v.pk %}">{% csrf_token %}<button class="btn btn-sm btn-link text-danger">Sacar el talle {{ v.size.name }}</button></form>{% endif %}
+      </div>
+      {% empty %}<p>Todavía no tiene talles.</p>{% endfor %}
+      {% if form_talle.fields.talle.queryset.exists %}
+      <form method="post" action="{% url 'products:agregar_talle' prenda.pk %}" class="d-flex gap-2 mt-3">{% csrf_token %}{{ form_talle.talle }}<button class="btn btn-outline-dark text-nowrap">Agregar talle</button></form>
+      {% endif %}
+    </div>
+    <div class="hoja">
+      <h2>Últimos movimientos</h2>
+      <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Cuándo</th><th>Talle</th><th class="num">Cantidad</th><th class="num">Quedaron</th><th>Motivo</th><th>Quién</th></tr></thead><tbody>
+      {% for m in movimientos %}<tr><td>{{ m.creado|date:"j/n H:i" }}</td><td>{{ m.variante.size.name }}</td><td class="num">{% if m.cantidad > 0 %}+{% endif %}{{ m.cantidad }}</td><td class="num">{{ m.quedo }}</td><td>{{ m.get_motivo_display }}{% if m.nota %} · {{ m.nota }}{% endif %}</td><td>{{ m.quien }}</td></tr>
+      {% empty %}<tr><td colspan="6">Sin movimientos.</td></tr>{% endfor %}</tbody></table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

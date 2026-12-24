@@ -1,0 +1,12 @@
+{% extends "base_personal.html" %}
+{% load tienda %}
+{% block titulo %}Cancelar{% endblock %}
+{% block contenido %}
+<h1>¿Cancelar {{ pedido.codigo }}?</h1>
+<form method="post" class="hoja hoja--angosta">{% csrf_token %}
+  <p>{{ pedido.nombre }} · {{ pedido.total|pesos }}</p>
+  <p>{% if pedido.estado == 'nuevo' %}Todavía no se había descontado stock.{% else %}Las prendas vuelven al stock.{% endif %}</p>
+  {% if pedido.esta_pago %}<div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="plata_devuelta" id="devuelta" required> <label class="form-check-label fw-bold" for="devuelta">Ya devolví {{ pedido.cobrado|pesos }}</label></div>{% endif %}
+  <button class="btn btn-danger">Sí, cancelar</button> <a class="btn btn-outline-dark" href="{{ pedido.get_absolute_url }}">Volver</a>
+</form>
+{% endblock %}

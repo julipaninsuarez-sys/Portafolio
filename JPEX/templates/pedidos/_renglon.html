@@ -1,0 +1,5 @@
+<div class="d-flex gap-2 mb-2" data-renglon>
+  <div class="flex-grow-1" style="min-width: 0"><label class="visually-hidden" for="{{ r.variante.id_for_label }}">Prenda</label>{{ r.variante }}{{ r.variante.errors }}</div>
+  <div style="width: 5rem"><label class="visually-hidden" for="{{ r.cantidad.id_for_label }}">Cantidad</label>{{ r.cantidad }}{{ r.cantidad.errors }}</div>
+  <div><button type="button" class="btn btn-outline-danger" data-quitar aria-label="Quitar esta prenda" title="Quitar">−</button></div>
+</div>

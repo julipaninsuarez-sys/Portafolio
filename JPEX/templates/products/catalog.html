@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}JPEX Store — Catálogo{% endblock %}
+
+{% block content %}
+<!-- Encabezado del catálogo -->
+<header class="jpx-pagehead jpx-halftone">
+    <div class="container">
+        <span class="jpx-eyebrow">{% if current_category %}Categoría{% else %}Colección Masculina{% endif %}</span>
+        <h1 class="jpx-pagehead__title">
+            {% if current_category %}{{ current_category.name }}{% else %}Catálogo Completo{% endif %}
+        </h1>
+        <p class="jpx-pagehead__sub">{{ products|length }} prenda{{ products|length|pluralize }} disponible{{ products|length|pluralize }}</p>
+    </div>
+</header>
+
+<div class="container pt-4">
+    <!-- Filtro por categorías -->
+    <nav class="jpx-filters" aria-label="Filtrar por categoría">
+        <a href="{% url 'products:catalog' %}" class="jpx-pill {% if not current_category %}is-active{% endif %}">Todas las prendas</a>
+        {% for category in categories %}
+        <a href="{% url 'products:catalog_by_category' category.slug %}" class="jpx-pill {% if current_category.id == category.id %}is-active{% endif %}">{{ category.name }}</a>
+        {% endfor %}
+    </nav>
+
+    <!-- Filtros: talle con stock, color y orden -->
+    <form method="get" class="jpx-buscar">
+        <label>Buscar
+            <input type="search" name="q" value="{{ elegido.q }}" maxlength="60" placeholder="Banda o prenda">
+        </label>
+        <label>Talle
+            <select name="talle">
+                <option value="">Todos</option>
+                {% for t in talles %}<option {% if elegido.talle == t.name %}selected{% endif %}>{{ t.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Color
+            <select name="color">
+                <option value="">Todos</option>
+                {% for c in colores %}<option {% if elegido.color == c.name %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Ordenar
+            <select name="orden">
+                <option value="">Lo más nuevo</option>
+                <option value="precio" {% if elegido.orden == 'precio' %}selected{% endif %}>Menor precio</option>
+                <option value="-precio" {% if elegido.orden == '-precio' %}selected{% endif %}>Mayor precio</option>
+            </select>
+        </label>
+        <button type="submit">Filtrar</button>
+        {% if hay_filtros %}<a href="{{ request.path }}">Limpiar</a>{% endif %}
+    </form>
+
+    <!-- Grilla de productos -->
+    <h2 class="visually-hidden">Prendas</h2>
+    <div class="row g-3 g-md-4">
+        {% for product in products %}
+        <div class="col-6 col-md-4 col-xl-3 reveal">
+            {% include 'products/_card.html' %}
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="jpx-empty">{% if hay_filtros %}No encontramos prendas con esos filtros. <a href="{{ request.path }}">Ver todas</a>.{% else %}No hay prendas disponibles en esta categoría por el momento.{% endif %}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
