@@ -1,0 +1,20 @@
+# Ejecutables
+*.exe
+# Se incluye para poder jugar sin compilar
+!bivorita.exe
+*.out
+main
+
+# Objetos
+*.o
+*.obj
+
+# Configuraciones de vscode
+.vscode/
+
+#Txt de ranking ya que queremos que se reinicie
+ranking.txt
+
+# Datos de la demo
+.demo/
+
