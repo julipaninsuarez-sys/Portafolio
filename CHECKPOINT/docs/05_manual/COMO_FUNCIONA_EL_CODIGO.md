@@ -1,6 +1,6 @@
 # Cómo funciona el código de CHECKPOINT
 
-Guía para Julián, Lucio y Kevin, y para quien evalúe el trabajo. Está pensada para alguien que cursó Programación 2: primero se ve el panorama general y después el detalle. Todo lo que se dice acá se puede encontrar en el código. Se cita por **archivo y nombre de función**, no por número de línea, porque las líneas cambian.
+Guía para entender el sistema y para quien evalúe el trabajo. Está pensada para alguien que cursó Programación 2: primero se ve el panorama general y después el detalle. Todo lo que se dice acá se puede encontrar en el código. Se cita por **archivo y nombre de función**, no por número de línea, porque las líneas cambian.
 
 Esta guía explica **cómo funciona**. Para instalar y correr el sistema está el [`README.md`](../../README.md). Para la referencia técnica (URLs, formularios, seguridad) está el [`MANUAL_TECNICO.md`](MANUAL_TECNICO.md). El porqué de cada elección está en `docs/02_planificacion/DECISIONES.md`.
 

@@ -1,6 +1,6 @@
 # BUG-02 — El código de una tarjeta de regalo quedaba en el historial
 
-- **Detectado:** 2026-12-16, QA de la Fase 3 (Kevin). **Severidad:** media. **Estado:** CORREGIDO.
+- **Detectado:** 2026-12-16, QA de la Fase 3. **Severidad:** media. **Estado:** CORREGIDO.
 - **Cómo se reproduce:** con sesión de personal, vender una tarjeta de regalo y borrarla.
 - **Esperado:** el historial dice qué se borró, sin el código (quien lo lee podría usar la tarjeta).
 - **Obtenido:** el detalle guardaba `str(regalo)`, que incluye el código.

@@ -91,7 +91,7 @@
 | RT-12 | Seguridad: CSRF en todo POST, cambios de estado solo por POST, `@login_required` en la gestión, logout por POST. Versión 2: archivos del personal en `privado/`, servidos solo por una vista con permiso (D-69) | Cátedra `cap21:222-475` |
 | RT-13 | Modelos con `__str__`, `Meta`, `on_delete=PROTECT` + `related_name` en FK, `choices`, `DecimalField` para dinero; migraciones incluidas | Cátedra `cap16` + Rúbrica criterio 3 |
 | RT-14 | README con tema, apps, entidades, reglas de negocio y cómo correr los tests + instalación, ejecución, roles y dependencias | Guía `PS:298` + Rúbrica criterio 1 |
-| RT-15 | Trabajo repartido y registrado por integrante (`REPARTO_TAREAS.md`); sin git por decisión del equipo (D-04). La guía pide commits semanales (`PS:299`) | Equipo + Rúbrica criterio 2 |
+| RT-15 | Trabajo repartido entre integrantes: no aplica, el proyecto es individual. Sin git (D-04). La guía pide commits semanales (`PS:299`) | Equipo + Rúbrica criterio 2 |
 | RT-16 | Identidad visual propia (logo, favicon, paleta, tipografía, íconos, CSS propio) | Rúbrica bonus +1 |
 
 ## Fuera de alcance

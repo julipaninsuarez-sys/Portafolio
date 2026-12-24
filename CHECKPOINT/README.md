@@ -1,7 +1,7 @@
 # CHECKPOINT — Sistema de gestión de un hostel
 
 Trabajo Final Integrador de **Programación 2** · Comisión TUP13, Grupo 6 · Proyecto 11 de la guía de la cátedra: *Hostel*.
-Equipo: **Julián**
+Autor: **Julián Panin Suárez**.
 
 ![Portada de CHECKPOINT](docs/03_testing/evidencia/v2_fase4/1366_portada.jpg)
 
@@ -56,7 +56,7 @@ huespedes     habitaciones        (no se importan entre sí)
 | `reservas` | `Reserva`, `Evento`, `Acompanante`, `Pago`, `Pedido`, `Resena`, las **reglas de negocio** (`servicios.py`), la portada y el panel "Hoy" |
 | `oficina` | La administración: `Empleado`, `CambioSueldo`, `Gasto`, `CategoriaGasto`, `Actividad`, `Promocion`, `PaginaWeb`, `FechaEspecial`, `CierreCaja`, `RegistroCambio`, y el comando `cargar_demo` |
 
-`huespedes`, `habitaciones` y `reservas` son las 3 apps que pide la guía. `oficina` es un agregado del equipo. La dirección de los imports se controla con un test (`oficina/tests.py`, `DireccionDeImportsTest`).
+`huespedes`, `habitaciones` y `reservas` son las 3 apps que pide la guía. `oficina` es un agregado propio. La dirección de los imports se controla con un test (`oficina/tests.py`, `DireccionDeImportsTest`).
 
 ### 3.2 Reglas de negocio (`reservas/servicios.py`)
 
@@ -82,7 +82,7 @@ El código las nombra RN-02, RN-03 y RN-04. `crear_reserva` las aplica en orden 
 
 La lista completa, con su fuente, está en [`REQUISITOS.md`](docs/01_consignas/REQUISITOS.md).
 
-### 3.4 Extras del equipo
+### 3.4 Extras
 
 Eventos, nombres de todos los que se alojan, portada por época, cierre de caja, precios por temporada, pedidos desde la página, pagos con comprobante privado, descuento del Dueño (permiso `reservas.hacer_descuento`), otras fechas cuando no hay lugar, combinación de habitaciones para grupos (cierran por WhatsApp), opiniones de huéspedes que se alojaron, actividades (incluidas en la estadía o con precio), promociones para los días con poca gente, empleados y sueldos, gastos, números e historial de quién hizo cada cosa.
 
@@ -241,17 +241,9 @@ CHECKPOINT_TUP13_G06/
 | [Decisiones](docs/02_planificacion/DECISIONES.md) | Por qué se eligió cada cosa |
 | [Trazabilidad](docs/00_catedra/TRAZABILIDAD.md) | Qué sale de la cátedra y qué es externo |
 | [Pruebas](docs/03_testing/) | Plan, matriz, resultados y capturas |
-| [Reparto de tareas](docs/02_planificacion/REPARTO_TAREAS.md) | Quién hizo qué |
 
-## 12. Equipo
-
-| **Julián** 
-
-
-El trabajo se hizo en una sola máquina y sin git (decisión D-04):
-
-## 13. Créditos
+## 12. Créditos
 
 - Material de la cátedra de Programación 2 (manual, apuntes y el proyecto BANCO como molde) y documentación oficial de Django y Bootstrap.
 - Fotos de [Unsplash](https://unsplash.com), con autor y enlace en [`CREDITOS.md`](static/img/fotos/CREDITOS.md). Letras National Park y Schibsted Grotesk, de Google Fonts. Mapa de Google Maps.
-- Proyecto desarrollado con asistencia de Claude Code (Anthropic). Las decisiones del equipo están en `DECISIONES.md`.
+- Proyecto individual, desarrollado con asistencia de Claude Code (Anthropic).

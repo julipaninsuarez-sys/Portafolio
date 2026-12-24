@@ -911,7 +911,7 @@ class AccesoTest(TestCase):
 
 
 # =====================================================================================
-# Fase 4 (D-97): actividades del hostel, y la demo con opiniones. Responsable: Kevin.
+# Fase 4 (D-97): actividades del hostel, y la demo con opiniones.
 # =====================================================================================
 
 def crear_actividad(**cambios):

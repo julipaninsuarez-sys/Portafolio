@@ -736,7 +736,7 @@ class PreciosVistasTest(TestCase):
         self.assertFalse(Temporada.objects.filter(pk=temporada.pk).exists())
 
 # =====================================================================================
-# Fase 4 (D-98): filtro con varias comodidades y montos con formato. Responsable: Kevin.
+# Fase 4 (D-98): filtro con varias comodidades y montos con formato.
 # =====================================================================================
 
 

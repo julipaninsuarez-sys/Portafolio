@@ -2571,7 +2571,7 @@ class DesayunosYHoyTest(CircuitoBase):
 
 # =====================================================================================
 # Fase 4 (D-95 a D-99): grupos, otras fechas, opiniones verificadas y precio.
-# ARQUITECTURA.md sección 17. Responsable: Kevin.
+# ARQUITECTURA.md sección 17.
 # (Las pruebas de acá no importan `oficina`: RT-01 lo prohíbe en todo el código de reservas.)
 # =====================================================================================
 

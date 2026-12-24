@@ -1,6 +1,6 @@
 # Informe final de QA — CHECKPOINT
 
-Responsable: Kevin (QA). 2026-12-17, con la verificación del zip de entrega del 2026-12-18. Ver también el [plan](plan_de_pruebas.md) y la [matriz](matriz_de_pruebas.csv).
+2026-12-17, con la verificación del zip de entrega del 2026-12-18. Ver también el [plan](plan_de_pruebas.md) y la [matriz](matriz_de_pruebas.csv).
 
 ## 1. Resultado
 | Control | Resultado | Evidencia |

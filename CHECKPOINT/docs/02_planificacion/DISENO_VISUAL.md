@@ -1,6 +1,6 @@
 # Diseño visual — CHECKPOINT
 
-Responsable: **Lucio**. Estilo claro de montaña (D-76), que reemplaza al azul noche. Todo está en `static/css/checkpoint.css`.
+Estilo claro de montaña (D-76), que reemplaza al azul noche. Todo está en `static/css/checkpoint.css`.
 
 ## Idea
 Tiene que poder usarlo cualquier persona, con una mano y en el celular. Letra grande, pocos colores con un significado fijo y una acción principal por pantalla.

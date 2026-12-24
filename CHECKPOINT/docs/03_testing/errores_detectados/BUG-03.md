@@ -1,6 +1,6 @@
 # BUG-03 — Una actividad guardada se podía mover a un día pasado
 
-- **Detectado:** 2026-12-17, revisión de la Fase 4 (Kevin). **Severidad:** baja. **Estado:** CORREGIDO.
+- **Detectado:** 2026-12-17, revisión de la Fase 4. **Severidad:** baja. **Estado:** CORREGIDO.
 - **Cómo se reproduce:** editar una actividad de un solo día y ponerle una fecha anterior a hoy.
 - **Esperado:** el formulario la rechaza, igual que en el alta.
 - **Obtenido:** se guardaba y desaparecía de la página sin aviso.

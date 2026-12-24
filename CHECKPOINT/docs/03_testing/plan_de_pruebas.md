@@ -1,6 +1,6 @@
 # Plan de pruebas — CHECKPOINT
 
-Responsable: Kevin (QA). Versión 2, 2026-12-17 (recuento al 2026-12-18). 707 tests: 66 en `huespedes`, 88 en `habitaciones`, 391 en `reservas` y 162 en `oficina`.
+Versión 2, 2026-12-17 (recuento al 2026-12-18). 707 tests: 66 en `huespedes`, 88 en `habitaciones`, 391 en `reservas` y 162 en `oficina`.
 
 ## 1. Alcance
 - **Dentro:** las 4 apps, las reglas de negocio, las validaciones de los modelos, las pantallas, los permisos, las cuentas de plata, el admin, `cargar_demo` y el uso a 390 y 1366 px.

@@ -5,7 +5,7 @@
 | ID | BUG-01 (B-01 de `docs/04_auditorias/AUDITORIA_mitad_2026-12-10.md`) |
 | Fecha de detección | 2026-12-10 (auditoría de mitad) |
 | Severidad | Bloqueante |
-| Dueño | Kevin (`reservas`, `servicios.py`) |
+| Módulo | `reservas`, `servicios.py` |
 | Estado | **CERRADO** (2026-12-10) |
 
 ## Pasos para reproducir (antes de la corrección)
